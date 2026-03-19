@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Summer Workshop for Kids – Kolhapur</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --rust: #c8602a;
+  --teal: #3d7d70;
+  --teal-light: #7dbfb0;
+  --cream: #fdf8f0;
+  --warm: #fdf3e3;
+  --brown: #8b3a1a;
+  --gold: #c8a060;
+  --text: #3d2008;
+  --muted: #7a5c3a;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(160deg, #fdf3e3 0%, #f0f8f5 60%, #fdf3e3 100%);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px 40px;
+  text-align: center;
+}
+
+/* Blob BG decorations */
+.hero::before {
+  content: '';
+  position: absolute;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, #e8c49a33 0%, transparent 70%);
+  top: -100px; left: -100px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, #7dbfb033 0%, transparent 70%);
+  bottom: -80px; right: -80px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.blob-hero {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+.bh1 { width:180px;height:170px;background:#e8a87c55;border-radius:60% 40% 55% 45%;top:-50px;left:-50px; }
+.bh2 { width:140px;height:130px;background:#7dbfb044;border-radius:40% 60% 45% 55%;top:-30px;right:60px; }
+.bh3 { width:100px;height:95px;background:#d4856a33;top:120px;right:-20px; }
+.bh4 { width:120px;height:115px;background:#c8b89a44;bottom:80px;left:-30px; }
+.bh5 { width:160px;height:150px;background:#e8c08044;bottom:-40px;right:-30px;border-radius:50% 50% 40% 60%; }
+.bh6 { width:60px;height:58px;background:#e8a87c55;top:200px;left:40px; }
+.bh7 { width:45px;height:43px;background:#7dbfb055;top:160px;right:120px; }
+
+/* Dot pattern */
+.dot-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, #c8a07022 1px, transparent 1px);
+  background-size: 25px 25px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-content { position: relative; z-index: 1; max-width: 700px; }
+
+.sun { font-size: 64px; display: inline-block; animation: floatSun 3s ease-in-out infinite; margin-bottom: 10px; }
+@keyframes floatSun { 0%,100%{transform:translateY(0) rotate(-5deg)} 50%{transform:translateY(-12px) rotate(5deg)} }
+
+h1 {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(42px, 8vw, 80px);
+  line-height: 1.0;
+  color: var(--brown);
+  text-shadow: 3px 4px 0 rgba(139,58,26,.12);
+  letter-spacing: 1px;
+}
+h1 span.teal { color: var(--teal); }
+h1 span.rust { color: var(--rust); }
+
+.tagline {
+  font-size: clamp(15px, 2.5vw, 20px);
+  font-weight: 800;
+  color: var(--muted);
+  margin-top: 12px;
+  letter-spacing: 0.5px;
+}
+
+.divider {
+  display: flex; align-items: center; gap: 8px;
+  margin: 20px auto; max-width: 400px;
+}
+.divider-line { flex:1; height:2px; background:linear-gradient(to right,transparent,var(--gold),transparent); }
+.divider-diamond { width:10px;height:10px;background:var(--gold);transform:rotate(45deg); }
+.divider-dot { width:6px;height:6px;background:var(--gold);border-radius:50%; }
+
+/* Detail pills */
+.hero-pills {
+  display: flex; flex-wrap: wrap; gap: 14px;
+  justify-content: center; margin-top: 20px;
+}
+.hero-pill {
+  background: rgba(255,255,255,0.85);
+  border: 2.5px solid var(--gold);
+  border-radius: 50px;
+  padding: 10px 22px;
+  display: flex; align-items: center; gap: 10px;
+  backdrop-filter: blur(6px);
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--text);
+  box-shadow: 0 4px 16px rgba(200,160,96,.12);
+}
+.hero-pill .pi { font-size: 22px; }
+
+.hero-cta {
+  margin-top: 28px;
+  display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
+}
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 13px 28px; border-radius: 50px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 16px; font-weight: 900;
+  cursor: pointer; text-decoration: none;
+  transition: transform .2s, box-shadow .2s;
+  border: none;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.15); }
+.btn-primary { background: linear-gradient(135deg, var(--rust), #a04820); color:#fff; box-shadow: 0 4px 16px rgba(200,96,42,.3); }
+.btn-secondary { background: rgba(255,255,255,.9); border: 2.5px solid var(--teal); color: var(--teal); }
+
+/* ── SCROLL INDICATOR ── */
+.scroll-hint {
+  position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%);
+  z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+  animation: bounceDown 2s ease-in-out infinite;
+}
+@keyframes bounceDown { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+.scroll-arrow { font-size: 20px; }
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(253,248,240,.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 2px solid var(--gold);
+  padding: 10px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  box-shadow: 0 2px 20px rgba(200,160,96,.1);
+}
+.nav-logo {
+  font-family: 'Fredoka One', cursive;
+  font-size: 20px; color: var(--brown);
+  display: flex; align-items: center; gap: 6px;
+}
+.nav-links {
+  display: flex; gap: 6px; flex-wrap: wrap;
+}
+.nav-links a {
+  padding: 6px 14px; border-radius: 50px;
+  font-size: 13px; font-weight: 800;
+  color: var(--muted); text-decoration: none;
+  transition: background .2s, color .2s;
+}
+.nav-links a:hover, .nav-links a.active {
+  background: var(--teal); color: #fff;
+}
+
+/* ── SECTIONS ── */
+section { padding: 70px 24px; }
+
+.section-inner { max-width: 1000px; margin: 0 auto; }
+
+.section-header { text-align: center; margin-bottom: 48px; }
+.section-tag {
+  display: inline-block;
+  background: var(--teal);
+  color: #fff;
+  font-size: 11px; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 1.5px;
+  padding: 5px 16px; border-radius: 50px;
+  margin-bottom: 10px;
+}
+.section-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(28px, 5vw, 46px);
+  color: var(--brown);
+  line-height: 1.1;
+}
+.section-subtitle {
+  font-size: 16px; color: var(--muted); margin-top: 8px; font-weight: 600;
+}
+
+/* ── ACTIVITIES ── */
+#activities { background: var(--warm); }
+
+.activities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.activity-card {
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(200,160,96,.12);
+  transition: transform .25s, box-shadow .25s;
+  border: 2px solid transparent;
+}
+.activity-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 40px rgba(200,160,96,.2);
+  border-color: var(--gold);
+}
+.activity-card-top {
+  padding: 28px 24px 20px;
+  position: relative;
+}
+.activity-emoji { font-size: 44px; display: block; margin-bottom: 10px; }
+.activity-number {
+  position: absolute; top: 16px; right: 16px;
+  font-family: 'Fredoka One', cursive;
+  font-size: 42px; color: var(--gold);
+  opacity: 0.25; line-height: 1;
+}
+.activity-name {
+  font-family: 'Fredoka One', cursive;
+  font-size: 22px; color: var(--brown); margin-bottom: 4px;
+}
+.activity-origin {
+  font-size: 12px; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 1px;
+  color: var(--teal); margin-bottom: 10px;
+}
+.activity-desc {
+  font-size: 14px; line-height: 1.65; color: #5a4030;
+}
+.activity-card-bottom {
+  padding: 14px 24px 20px;
+  border-top: 1.5px dashed #e8c49a;
+  display: flex; flex-wrap: wrap; gap: 6px;
+}
+.activity-tag {
+  background: var(--warm);
+  border: 1.5px solid var(--gold);
+  color: var(--muted);
+  font-size: 11px; font-weight: 800;
+  padding: 3px 10px; border-radius: 50px;
+}
+
+/* Color accents per card */
+.card-1 .activity-card-top { background: linear-gradient(135deg, #fdf0e8, #fff8f4); }
+.card-2 .activity-card-top { background: linear-gradient(135deg, #e8f8f5, #f0fdfb); }
+.card-3 .activity-card-top { background: linear-gradient(135deg, #faf0e8, #fffbf5); }
+.card-4 .activity-card-top { background: linear-gradient(135deg, #f5ede8, #fffaf8); }
+.card-5 .activity-card-top { background: linear-gradient(135deg, #e8f5ee, #f0fdf5); }
+.card-6 .activity-card-top { background: linear-gradient(135deg, #fdf5e8, #fffcf4); }
+
+/* ── ABOUT SECTION ── */
+#about { background: var(--cream); }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+@media (max-width: 680px) { .about-grid { grid-template-columns: 1fr; } }
+
+.about-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 4px 24px rgba(200,160,96,.1);
+  border: 2px solid var(--gold);
+}
+.about-card h3 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 22px; color: var(--teal); margin-bottom: 14px;
+  display: flex; align-items: center; gap: 10px;
+}
+.about-card p {
+  font-size: 14.5px; line-height: 1.7; color: #5a4030; margin-bottom: 10px;
+}
+.about-card p:last-child { margin-bottom: 0; }
+
+.benefits-list {
+  list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 10px;
+}
+.benefits-list li {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 14px; font-weight: 700; color: #5a4030;
+}
+.benefits-list li::before {
+  content: '✓';
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; min-width: 22px;
+  background: var(--teal); color: #fff;
+  border-radius: 50%; font-size: 12px; font-weight: 900;
+  margin-top: 1px;
+}
+
+/* ── INFO STRIP ── */
+.info-strip {
+  background: linear-gradient(135deg, var(--teal), #2a5f55);
+  padding: 40px 24px;
+  color: #fff;
+}
+.info-strip-inner {
+  max-width: 900px; margin: 0 auto;
+  display: flex; flex-wrap: wrap; gap: 24px; justify-content: center;
+}
+.info-item {
+  display: flex; align-items: flex-start; gap: 14px;
+  background: rgba(255,255,255,.1);
+  border-radius: 16px; padding: 16px 20px;
+  min-width: 200px; flex: 1;
+}
+.info-icon { font-size: 30px; flex-shrink: 0; }
+.info-label { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.2px; opacity: .75; }
+.info-value { font-size: 15px; font-weight: 800; margin-top: 3px; line-height: 1.3; }
+
+/* ── CONTACT ── */
+#contact {
+  background: var(--warm);
+  text-align: center;
+}
+.contact-box {
+  max-width: 540px; margin: 0 auto;
+  background: linear-gradient(135deg, var(--rust), #a04820);
+  border-radius: 24px; padding: 40px 36px;
+  box-shadow: 0 12px 40px rgba(200,96,42,.3);
+  color: #fff;
+}
+.contact-box h3 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 28px; margin-bottom: 6px;
+}
+.contact-box p { font-size: 15px; opacity: .85; margin-bottom: 24px; font-weight: 600; }
+.contact-numbers {
+  display: flex; flex-wrap: wrap; gap: 14px; justify-content: center;
+}
+.contact-number {
+  background: rgba(255,255,255,.15);
+  border: 2px solid rgba(255,255,255,.3);
+  border-radius: 50px;
+  padding: 12px 24px;
+  display: flex; align-items: center; gap: 10px;
+  font-size: 18px; font-weight: 900; color: #fff;
+  text-decoration: none;
+  transition: background .2s;
+}
+.contact-number:hover { background: rgba(255,255,255,.25); }
+.seats-note {
+  margin-top: 20px;
+  background: rgba(255,255,255,.12);
+  border-radius: 12px; padding: 12px 20px;
+  font-size: 14px; font-weight: 800; letter-spacing: 0.3px;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--brown);
+  color: rgba(255,255,255,.7);
+  text-align: center;
+  padding: 20px 24px;
+  font-size: 13px; font-weight: 700;
+}
+footer span { color: rgba(255,255,255,.4); }
+
+/* ── SCROLL ANIMATION ── */
+.fade-in {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  .nav-links a { padding: 5px 10px; font-size: 12px; }
+  .hero-pill { font-size: 13px; padding: 8px 16px; }
+  .about-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">☀️ Summer Workshop</div>
+  <div class="nav-links">
+    <a href="#activities">Activities</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="dot-pattern"></div>
+  <div class="blob-hero bh1"></div>
+  <div class="blob-hero bh2"></div>
+  <div class="blob-hero bh3"></div>
+  <div class="blob-hero bh4"></div>
+  <div class="blob-hero bh5"></div>
+  <div class="blob-hero bh6"></div>
+  <div class="blob-hero bh7"></div>
+
+  <div class="hero-content">
+    <div class="sun">☀️</div>
+    <h1>
+      Summer<br>
+      <span class="teal">Workshop</span><br>
+      <span class="rust">for Kids!</span>
+    </h1>
+    <p class="tagline">✨ Explore Creativity, Colors &amp; Culture ✨</p>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <div class="divider-dot"></div>
+      <div class="divider-diamond"></div>
+      <div class="divider-dot"></div>
+      <div class="divider-line"></div>
+    </div>
+
+    <div class="hero-pills">
+      <div class="hero-pill"><span class="pi">📅</span> 11 April – 14 April</div>
+      <div class="hero-pill"><span class="pi">👧🏽</span> Ages 8 – 14 years</div>
+      <div class="hero-pill"><span class="pi">📍</span> Naglapark, Kolhapur</div>
+    </div>
+
+    <div class="hero-cta">
+      <a href="#activities" class="btn btn-primary">🎨 Explore Activities</a>
+      <a href="#contact" class="btn btn-secondary">📞 Call to Register</a>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-arrow">↓</div>
+    <span>Scroll to explore</span>
+  </div>
+</section>
+
+<!-- INFO STRIP -->
+<div class="info-strip">
+  <div class="info-strip-inner">
+    <div class="info-item">
+      <span class="info-icon">📅</span>
+      <div>
+        <div class="info-label">Dates</div>
+        <div class="info-value">11 April – 14 April 2025</div>
+      </div>
+    </div>
+    <div class="info-item">
+      <span class="info-icon">🎨</span>
+      <div>
+        <div class="info-label">Activities</div>
+        <div class="info-value">6 Unique Art Forms</div>
+      </div>
+    </div>
+    <div class="info-item">
+      <span class="info-icon">👧🏽</span>
+      <div>
+        <div class="info-label">Age Group</div>
+        <div class="info-value">8 – 14 Years</div>
+      </div>
+    </div>
+    <div class="info-item">
+      <span class="info-icon">📍</span>
+      <div>
+        <div class="info-label">Venue</div>
+        <div class="info-value">Haripujapuram, Naglapark, Kolhapur</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ACTIVITIES -->
+<section id="activities">
+  <div class="section-inner">
+    <div class="section-header fade-in">
+      <div class="section-tag">What We'll Create</div>
+      <h2 class="section-title">6 Amazing Activities</h2>
+      <p class="section-subtitle">Each one is a hands-on journey through art, culture &amp; creativity</p>
+    </div>
+
+    <div class="activities-grid">
+
+      <!-- 1. Madhubani Art -->
+      <div class="activity-card card-1 fade-in">
+        <div class="activity-card-top">
+          <span class="activity-emoji">🖌️</span>
+          <div class="activity-number">01</div>
+          <div class="activity-name">Madhubani Art</div>
+          <div class="activity-origin">Folk Art · Bihar, India</div>
+          <p class="activity-desc">
+            One of India's most vibrant and ancient folk art traditions, Madhubani (meaning "Forest of Honey") originates from the Mithila region of Bihar. Kids will learn to create iconic designs featuring peacocks, elephants, fish, and flowers — outlined in bold double lines and filled with bright natural colors. The style uses geometric patterns, hatched lines, and swirling motifs that make every artwork uniquely stunning.
+          </p>
+        </div>
+        <div class="activity-card-bottom">
+          <span class="activity-tag">🦚 Nature themes</span>
+          <span class="activity-tag">🌈 Vibrant colors</span>
+          <span class="activity-tag">✏️ Pattern drawing</span>
+        </div>
+      </div>
+
+      <!-- 2. Lipan Art -->
+      <div class="activity-card card-2 fade-in">
+        <div class="activity-card-top">
+          <span class="activity-emoji">🪞</span>
+          <div class="activity-number">02</div>
+          <div class="activity-name">Lipan Art</div>
+          <div class="activity-origin">Mud & Mirror Craft · Kutch, Gujarat</div>
+          <p class="activity-desc">
+            Lippan Kaam is a centuries-old mural craft from the Kutch desert of Gujarat, where clay and tiny mirrors are combined to create shimmering wall decorations. Traditionally done by the Rabari community on the walls of their mud huts, the mirrors reflect sunlight and light up the interiors beautifully. Kids will use clay and small mirror pieces on MDF boards to create their own geometric and floral Lipan designs — a truly magical tactile experience!
+          </p>
+        </div>
+        <div class="activity-card-bottom">
+          <span class="activity-tag">🪩 Mirror work</span>
+          <span class="activity-tag">🏺 Clay relief</span>
+          <span class="activity-tag">🔷 Geometric art</span>
+        </div>
+      </div>
+
+      <!-- 3. Boho Art -->
+      <div class="activity-card card-3 fade-in">
+        <div class="activity-card-top">
+          <span class="activity-emoji">🌿</span>
+          <div class="activity-number">03</div>
+          <div class="activity-name">Boho Art</div>
+          <div class="activity-origin">Contemporary · Free-Spirit Style</div>
+          <p class="activity-desc">
+            Bohemian (Boho) art is all about free expression — earthy tones, flowing shapes, dreamy motifs like feathers, moons, leaves, and rainbows. Rooted in the 60s-70s free-spirit movement, Boho art encourages kids to paint whatever feels right using a warm palette of terracottas, teal, mustard and sage. No rules, just beautiful vibes! Kids will create their own canvas wall art using simple shapes, layered patterns and doily stencils.
+          </p>
+        </div>
+        <div class="activity-card-bottom">
+          <span class="activity-tag">🌙 Free expression</span>
+          <span class="activity-tag">🎨 Earthy tones</span>
+          <span class="activity-tag">🪶 Nature motifs</span>
+        </div>
+      </div>
+
+      <!-- 4. Clay Art -->
+      <div class="activity-card card-4 fade-in">
+        <div class="activity-card-top">
+          <span class="activity-emoji">🏺</span>
+          <div class="activity-number">04</div>
+          <div class="activity-name">Clay Art</div>
+          <div class="activity-origin">Sculpture & Craft · Hands-On Creation</div>
+          <p class="activity-desc">
+            Clay is one of the oldest art forms in the world — and one of the most satisfying! Kids will roll, squeeze, pinch and shape air-dry clay into bowls, animals, figures and decorative pieces. Working with clay builds fine motor skills, encourages imagination, and is wonderfully calming. Once their pieces dry, kids can paint and decorate them to take home as a keepsake. Coiling, slab-building and pinching techniques will all be explored!
+          </p>
+        </div>
+        <div class="activity-card-bottom">
+          <span class="activity-tag">🤲 Tactile & sensory</span>
+          <span class="activity-tag">💪 Fine motor skills</span>
+          <span class="activity-tag">🎁 Take-home piece</span>
+        </div>
+      </div>
+
+      <!-- 5. Eco Planter Decor -->
+      <div class="activity-card card-5 fade-in">
+        <div class="activity-card-top">
+          <span class="activity-emoji">🪴</span>
+          <div class="activity-number">05</div>
+          <div class="activity-name">Eco Planter Decor</div>
+          <div class="activity-origin">Upcycling & Sustainability Craft</div>
+          <p class="activity-desc">
+            This activity combines creativity with eco-consciousness! Kids will decorate and design planters using recycled or natural materials — think painted terracotta pots, washi tape designs, yarn wrapping, and handprint stamps. They'll learn about upcycling, sustainability and growing plants while crafting a beautiful planter they can take home and grow seeds in. A wonderful way to connect art with nature and the environment.
+          </p>
+        </div>
+        <div class="activity-card-bottom">
+          <span class="activity-tag">♻️ Eco-friendly</span>
+          <span class="activity-tag">🌱 Plant & grow</span>
+          <span class="activity-tag">🎨 Mixed media</span>
+        </div>
+      </div>
+
+      <!-- 6. Pot & Hook Planter -->
+      <div class="activity-card card-6 fade-in">
+        <div class="activity-card-top">
+          <span class="activity-emoji">🪝</span>
+          <div class="activity-number">06</div>
+          <div class="activity-name">Pot &amp; Hook Planter</div>
+          <div class="activity-origin">DIY Home Décor · Craft &amp; Design</div>
+          <p class="activity-desc">
+            Kids will build their very own hanging planter — a decorative pot fitted with a hook, twine or rope so it can be hung beautifully at home. They'll paint and decorate the pot, assemble the hanger, and learn basic DIY crafting skills along the way. The finished piece makes a gorgeous and functional home décor item. It's a wonderful introduction to craft design where function meets art — something truly special to gift family too!
+          </p>
+        </div>
+        <div class="activity-card-bottom">
+          <span class="activity-tag">🏡 Home décor</span>
+          <span class="activity-tag">🎁 Gift-worthy</span>
+          <span class="activity-tag">🔨 DIY skills</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-header fade-in">
+      <div class="section-tag">Why Join Us</div>
+      <h2 class="section-title">More than just art!</h2>
+      <p class="section-subtitle">A 4-day creative adventure for curious young minds</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-card fade-in">
+        <h3>🌟 About the Workshop</h3>
+        <p>This 4-day Summer Workshop is designed for children aged 8–14 to explore India's rich artistic heritage alongside modern creative crafts. From traditional Madhubani paintings to hands-on clay modelling and eco-friendly planting, every activity is carefully chosen to spark imagination and cultural curiosity.</p>
+        <p>Sessions are conducted in a fun, supportive, and friendly environment where every child's creativity is celebrated — no prior art experience needed!</p>
+      </div>
+
+      <div class="about-card fade-in">
+        <h3>💡 What Your Child Will Gain</h3>
+        <ul class="benefits-list">
+          <li>Learn 6 unique Indian &amp; contemporary art forms</li>
+          <li>Develop fine motor skills through hands-on making</li>
+          <li>Build confidence and creative self-expression</li>
+          <li>Connect with India's cultural heritage</li>
+          <li>Improve focus, patience and problem-solving</li>
+          <li>Take home beautiful handmade creations</li>
+          <li>Make new friends in a fun group setting</li>
+        </ul>
+      </div>
+
+      <div class="about-card fade-in">
+        <h3>🎨 Who Should Join?</h3>
+        <p>Any child aged 8 to 14 who loves making things, is curious about art, or just wants a fun and creative summer activity! No artistic experience is required — our sessions are beginner-friendly and designed to bring out the artist in every child.</p>
+        <p>Perfect for the summer break — keep kids engaged, learning, and joyfully creating!</p>
+      </div>
+
+      <div class="about-card fade-in">
+        <h3>📍 Venue Details</h3>
+        <p><strong>Haripujapuram, Naglapark, Kolhapur</strong><br>Near Khanvilkar Petrol Pump</p>
+        <p style="margin-top:12px;">Dates: <strong>11 April – 14 April</strong><br>Age Group: <strong>8 to 14 years</strong></p>
+        <p style="margin-top:12px;font-size:13px;color:var(--rust);font-weight:800;">⚠️ Limited seats available — register early to secure your spot!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-header fade-in">
+      <div class="section-tag">Get in Touch</div>
+      <h2 class="section-title">Ready to Register?</h2>
+      <p class="section-subtitle">Call us to book your child's spot — seats are limited!</p>
+    </div>
+
+    <div class="contact-box fade-in">
+      <h3>📞 Call Here for More Details</h3>
+      <p>Our organizers are happy to answer any questions about the workshop, schedule, or registration.</p>
+      <div class="contact-numbers">
+        <a href="tel:9420006746" class="contact-number">
+          <span>📱</span>
+          <span><div style="font-size:12px;opacity:.8;font-weight:700;letter-spacing:.5px;">JAGRUTI MEHTA</div><div>9420006746</div></span>
+        </a>
+        <a href="tel:8888832644" class="contact-number">
+          <span>📱</span>
+          <span><div style="font-size:12px;opacity:.8;font-weight:700;letter-spacing:.5px;">RASHMI SHAH</div><div>8888832644</div></span>
+        </a>
+      </div>
+      <div class="seats-note">🌟 Limited Seats Available — Don't Miss Out!</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>☀️ Summer Workshop for Kids · Haripujapuram, Naglapark, Kolhapur · 11–14 April</p>
+  <p style="margin-top:6px;"><span>Made with ❤️ for curious young creators</span></p>
+</footer>
+
+<script>
+// Scroll animation
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Active nav link
+const sections = document.querySelectorAll('section[id], .info-strip');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 100) current = s.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+});
+</script>
+</body>
+</html>
